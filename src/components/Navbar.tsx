@@ -1,6 +1,5 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { MouseEvent, useEffect, useState } from "react";
 import { useLenis } from "./SmoothScroll";
 
@@ -19,14 +18,10 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export default function Navbar({ activeSection }: { activeSection: string }) {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const [showCaBadge, setShowCaBadge] = useState(false);
   const lenis = useLenis();
 
   useEffect(() => {
-    setMounted(true);
-
     const handleScroll = () => {
       // Morph into CA. badge when Charles Angelo heading is scrolled past
       setShowCaBadge(window.scrollY > 120);
@@ -36,8 +31,6 @@ export default function Navbar({ activeSection }: { activeSection: string }) {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const isDark = mounted ? theme === "dark" : false;
 
   const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -128,8 +121,6 @@ export default function Navbar({ activeSection }: { activeSection: string }) {
               </a>
             );
           })}
-
-          <div className="w-8 h-[1px] bg-slate-200 dark:bg-slate-800/80 my-0.5" />
         </div>
       </aside>
 
@@ -142,25 +133,16 @@ export default function Navbar({ activeSection }: { activeSection: string }) {
               key={item.id}
               href={`#${item.id}`}
               onClick={(e) => handleLinkClick(e, item.id)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all duration-300 ${isActive
+              className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${isActive
                   ? "bg-secondary text-white shadow-md shadow-secondary/30"
                   : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
+              aria-label={item.label}
             >
               <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
-              {isActive && <span>{item.label}</span>}
             </a>
           );
         })}
-        <button
-          onClick={() => setTheme(isDark ? "light" : "dark")}
-          className="p-2 text-slate-500 dark:text-slate-400 hover:text-secondary transition-colors flex items-center justify-center"
-          aria-label="Toggle Theme"
-        >
-          <span className="material-symbols-outlined text-[18px]">
-            {isDark ? "light_mode" : "dark_mode"}
-          </span>
-        </button>
       </nav>
     </>
   );

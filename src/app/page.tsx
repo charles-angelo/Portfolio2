@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import MovingLinesBackground from "@/components/MovingLinesBackground";
 import Hero from "@/components/Hero";
 import Summary from "@/components/Summary";
 import Skills from "@/components/Skills";
@@ -34,8 +35,9 @@ export default function Home() {
 
   return (
     <SmoothScroll>
+      <MovingLinesBackground />
       <Navbar activeSection={activeSection} />
-      <main className="relative overflow-x-hidden">
+      <main className="relative z-10 overflow-x-hidden">
         <Hero />
         <Summary />
         <Skills />

@@ -60,7 +60,7 @@ export default function Hero() {
                 <span id="vacuum-name" className="text-slate-900 dark:text-white/95">
                   Charles Angelo
                 </span>{" "}
-                B. Cuizon
+                Cuizon
               </span>
             </h1>
           </ScrollReveal>

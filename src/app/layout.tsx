@@ -18,14 +18,14 @@ const syne = Syne({
 export const metadata: Metadata = {
   metadataBase: new URL("https://cabc.vercel.app/"),
   title: "Charles Angelo | Web Developer",
-  description: "Portfolio of Charles Angelo B. Cuizon, a Full Stack Web Developer specializing in high-performance scalable web applications using React, Laravel, and MySQL.",
-  keywords: ["Charles Angelo B. Cuizon", "Full Stack Developer", "Web Developer", "ReactJS", "Laravel", "PHP", "MySQL", "Frontend Developer", "Backend Developer", "Software Engineer", "Portfolio"],
-  authors: [{ name: "Charles Angelo B. Cuizon" }],
+  description: "Portfolio of Charles Angelo Cuizon, a Full Stack Web Developer specializing in high-performance scalable web applications using React, Laravel, and MySQL.",
+  keywords: ["Charles Angelo Cuizon", "Full Stack Developer", "Web Developer", "ReactJS", "Laravel", "PHP", "MySQL", "Frontend Developer", "Backend Developer", "Software Engineer", "Portfolio"],
+  authors: [{ name: "Charles Angelo Cuizon" }],
   openGraph: {
     type: "website",
     url: "https://cabc.vercel.app/",
     title: "Charles Angelo | Web Developer",
-    description: "Portfolio of Charles Angelo B. Cuizon, a Full Stack Web Developer specializing in high-performance scalable web applications using React, Laravel, and MySQL.",
+    description: "Portfolio of Charles Angelo Cuizon, a Full Stack Web Developer specializing in high-performance scalable web applications using React, Laravel, and MySQL.",
     siteName: "Charles Angelo Portfolio",
     images: [
       {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Charles Angelo | Web Developer",
-    description: "Portfolio of Charles Angelo B. Cuizon, a Full Stack Web Developer specializing in high-performance scalable web applications using React, Laravel, and MySQL.",
+    description: "Portfolio of Charles Angelo Cuizon, a Full Stack Web Developer specializing in high-performance scalable web applications using React, Laravel, and MySQL.",
     images: ["https://cabc.vercel.app/img/og-banner.png"],
   }
 };
