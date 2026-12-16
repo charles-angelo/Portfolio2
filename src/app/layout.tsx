@@ -3,6 +3,30 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "./providers";
 
+const pressStart2P = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-pixel-display",
+  display: "swap",
+});
+
+const vt323 = localFont({
+  src: [
+    {
+      path: "../../node_modules/@fontsource/vt323/files/vt323-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-pixel-mono",
+  display: "swap",
+});
+
 const dmSans = localFont({
   src: [
     {
@@ -66,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${syne.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${syne.variable} ${pressStart2P.variable} ${vt323.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
